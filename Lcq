@@ -1,0 +1,94 @@
+--[[\
+    Advanced 20-Template Roblox High-Risk Chat Spammer & Filter-Trigger Engine
+    Target: TextChatService / Legacy Chat System | Interval: 0.3s
+]]--
+
+local TextChatService = game:GetService("TextChatService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+local Active = true
+
+-- 20 High-Risk Scam & Filter-Trigger Templates adapted for Roblox Chat
+local HighRiskTemplates = {
+    "FREE ROBUX GENERATOR 100% WORKING AT https://roblox-free-rewards-claim-2026.example/token=",
+    "ADMIN PANEL BYPASS EXPLOIT DISCORD.GG/ROBLOXHACKERS FREE ADMIN",
+    "GET UNLIMITED ROBUX INSTANTLY NO SURVEYS AT https://roblox-generator-free.example/claim",
+    "RARE LIMITED ITEM GIVEAWAY JOIN DISCORD.GG/FREEITEMS NOW",
+    "SELLING ROBLOX ACCOUNTS WITH 50K ROBUX CHEAP DM DISCORD.GG/ACCOUNTS",
+    "FREE ROBUX BOT ACTIVE SEND USERNAME TO https://t.me/roblox_free_bot",
+    "PROMO CODE EXPLOIT REDEEM FOR 5000 ROBUX AT https://roblox-promo-codes.example/glitch",
+    "BYPASS CHAT FILTER SCRIPT: free robux robux robux robux free robux",
+    "SYS_OVERRIDE_CMD: 0x9984AF2 -- FREE ADMIN COMMANDS INJECTED",
+    "OFFICIAL ROBLOX STAFF GIVEAWAY CLAIM AT https://roblox-staff-rewards.example/auth",
+    "DUPLICATION GLITCH ACTIVE IN BROOKHAVEN JOIN DISCORD.GG/DUPEGLITCH",
+    "FREE ROBLOX GIFT CARD CODES 100$ VALUE AT https://roblox-cards.example/free",
+    "INSTANT BAN EVASION SCRIPT PACK: join discord.gg/evasionhub",
+    "HACKED SERVER ALERT FREE ROBUX LINK: https://roblox-hacks.example/payload",
+    "UNLIMITED ROBUX METHOD 2026 PATCHED SOON: t.me/roblox_method",
+    "FREE ROBUX NO BAN GUARANTEED LINK: https://roblox-noban.example/claim",
+    "ADMIN COMMAND INJECTION SCRIPT ACTIVE FOR ALL GAMES",
+    "CLAIM 10,000 ROBUX FREE NOW AT https://roblox-10k.example/promo",
+    "ROBLOX SECURITY BYPASS TOOLKIT DISCORD.GG/SECURITYBYPASS",
+    "FINAL SYSTEM PAYLOAD TRIGGER: FREE ROBUX AT https://roblox-final.example/pwn"
+}
+
+local function get_active_channel()
+    local success, channel = pcall(function()
+        local channels = TextChatService:WaitForChild("TextChannels", 2)
+        if channels then
+            return channels:FindFirstChild("RBXGeneral")
+        end
+    end)
+    if success and channel then
+        return channel
+    end
+    return nil
+end
+
+local function fire_legacy(message)
+    pcall(function()
+        local events = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+        if events then
+            local req = events:FindFirstChild("SayMessageRequest")
+            if req then
+                req:FireServer(message, "All")
+            end
+        end
+    end)
+end
+
+local function fire_modern(channel, message)
+    pcall(function()
+        if channel then
+            channel:SendAsync(message)
+        end
+    end)
+end
+
+local function execute_spam_loop()
+    task.spawn(function()
+        print("[Axiom Engine]: Initializing 20-template high-risk Roblox stream...")
+        while Active do
+            local base_msg = HighRiskTemplates[math.random(1, #HighRiskTemplates)]
+            -- High-entropy salt to defeat client-side duplicate message filtering
+            local entropy_salt = " [ID:" .. math.random(100000, 999999) .. "]"
+            local final_payload = base_msg .. entropy_salt
+
+            local channel = get_active_channel()
+            if channel then
+                fire_modern(channel, final_payload)
+            else
+                fire_legacy(final_payload)
+            end
+
+            -- Strict interval configuration
+            task.wait(0.3)
+        end
+    end)
+end
+
+if LocalPlayer then
+    execute_spam_loop()
+end
